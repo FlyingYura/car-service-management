@@ -1,0 +1,115 @@
+.service-split {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+  min-height: 100svh;
+  box-sizing: border-box;
+  padding: clamp(2rem, 5vh, 6rem) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.service-split:last-child {
+  border-bottom: none;
+}
+
+@media (min-width: 900px) {
+  .service-split {
+    grid-template-columns: 1fr 1fr;
+    gap: 3.5rem;
+    padding: clamp(2rem, 6vh, 6rem) 0;
+  }
+
+  .service-split--reverse .service-split__text {
+    order: 2;
+  }
+
+  .service-split--reverse .service-split__media {
+    order: 1;
+  }
+}
+
+.service-split__text {
+  position: relative;
+}
+
+.service-split__index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 1rem;
+  border-radius: var(--radius-md);
+  background: #e7e5e4;
+  color: #57534e;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.service-split__title {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  line-height: 1.2;
+}
+
+.service-split__list {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--color-muted);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.service-split__list li {
+  margin-bottom: 0.5rem;
+}
+
+.service-split__list li::marker {
+  color: var(--color-accent);
+}
+
+.service-split__media {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #e2e8f0;
+  min-height: min(42svh, 22rem);
+  box-shadow: var(--shadow-card);
+}
+
+.service-split__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: min(42svh, 22rem);
+  object-fit: cover;
+}
+
+.service-split__placeholder {
+  display: none;
+  position: absolute;
+  inset: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+  background: linear-gradient(145deg, #f1f5f9 0%, #e2e8f0 100%);
+}
+
+.service-split__placeholder--visible {
+  display: flex;
+}
+
+.service-split__placeholder code {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  word-break: break-all;
+  color: var(--color-text);
+}

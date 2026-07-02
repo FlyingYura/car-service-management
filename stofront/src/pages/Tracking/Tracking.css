@@ -1,0 +1,156 @@
+.tracking-action-btn {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.tracking-action-btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.tracking-receipt-print {
+  display: none;
+}
+
+.tracking-receipt-print__brand {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.tracking-receipt-print__logo {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #0f172a;
+}
+
+.tracking-receipt-print__doc {
+  margin: 0.35rem 0 0;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #64748b;
+}
+
+.tracking-receipt-print__meta {
+  margin: 0.25rem 0;
+  font-size: 0.8125rem;
+  color: #334155;
+}
+
+.tracking-receipt-print__rule {
+  border: none;
+  border-top: 1px dashed #cbd5e1;
+  margin: 0.75rem 0;
+}
+
+.tracking-receipt-print__line {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.35rem 0;
+  font-size: 0.8125rem;
+  color: #334155;
+}
+
+.tracking-receipt-print__line span:first-child {
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+.tracking-receipt-print__section-title {
+  margin: 0.5rem 0 0.35rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.tracking-receipt-print__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+
+.tracking-receipt-print__table th,
+.tracking-receipt-print__table td {
+  border: 1px solid #e2e8f0;
+  padding: 0.4rem 0.5rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.tracking-receipt-print__table th {
+  background: #f8fafc;
+  font-weight: 600;
+  color: #475569;
+}
+
+.tracking-receipt-print__table td:last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tracking-receipt-print__empty {
+  text-align: center !important;
+  color: #94a3b8;
+  font-style: italic;
+}
+
+.tracking-receipt-print__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 0.75rem;
+  padding-top: 0.5rem;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.tracking-receipt-print__note {
+  margin: 0.75rem 0 0;
+  font-size: 0.6875rem;
+  line-height: 1.45;
+  color: #64748b;
+}
+
+@media print {
+  @page {
+    margin: 12mm;
+    size: auto;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .tracking-print-root {
+    display: none !important;
+  }
+
+  .tracking-receipt-print {
+    display: block !important;
+    max-width: 36rem;
+    margin: 0 auto;
+    padding: 0;
+    color: #0f172a;
+    font-family: 'DM Sans', system-ui, sans-serif;
+  }
+
+  main {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    max-width: none !important;
+  }
+}

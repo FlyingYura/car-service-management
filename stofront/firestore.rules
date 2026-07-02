@@ -1,0 +1,50 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.email == "1@gmail.com";
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function canReadOrder() {
+      return isAdmin()
+        || (isSignedIn() && resource.data.client.uid == request.auth.uid)
+        || (
+          isSignedIn()
+          && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+          && resource.data.vin in get(/databases/$(database)/documents/users/$(request.auth.uid)).data.carVins
+        );
+    }
+
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create: if isOwner(uid) || isAdmin();
+      allow update: if (isOwner(uid) && !("role" in request.resource.data.diff(resource.data).changedKeys()))
+        || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    match /orders/{orderId} {
+      allow read: if canReadOrder();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /masters/{masterId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    match /orderEvents/{eventId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin();
+      allow update, delete: if false;
+    }
+  }
+}

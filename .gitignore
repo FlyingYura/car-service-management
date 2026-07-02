@@ -1,0 +1,52 @@
+# Dependencies
+node_modules/
+stofront/node_modules/
+
+# Build output
+stofront/dist/
+dist/
+dist-ssr/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+stofront/.env
+stofront/.env.*
+!stofront/.env.example
+
+# ML artifacts (large files — train locally or use Git LFS)
+*.pth
+*.pt
+*.onnx
+model_training/output/
+
+# CarDD dataset (download separately — too large for GitHub)
+model_training/CarDD-TE/CarDD-TE-Image/
+model_training/CarDD-TE/CarDD-TE-Edge/
+model_training/CarDD-TE/CarDD-TE-Mask/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.sw?
+
+# Local / temp
+*.local
